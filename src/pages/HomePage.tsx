@@ -1,10 +1,10 @@
 import {
-  HeroSection,
   AboutSection,
   MissionSection,
   ProgramsSection,
   CtaSection,
 } from '@/sections/home/HomeSections';
+import { HeroSection } from '@/sections/home/HeroSection';
 
 export default function HomePage() {
   return (
