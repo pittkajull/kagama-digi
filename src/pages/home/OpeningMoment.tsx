@@ -1,5 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { EditorialPhoto } from '@/pages/home/EditorialPhoto';
+import { homeImages } from '@/pages/home/content';
 
 export function OpeningMoment() {
   const reducedMotion = useReducedMotion();
@@ -57,6 +59,18 @@ export function OpeningMoment() {
             </motion.a>
           </div>
         </div>
+        <motion.div
+          className="relative z-10 col-span-4 mt-16 lg:absolute lg:right-[8.333%] lg:top-[20%] lg:mt-0 lg:w-[25%]"
+          initial={reveal}
+          animate={visible}
+          transition={{ delay: 0.34, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <EditorialPhoto
+            src={homeImages.listening}
+            alt="Sekelompok orang mendengarkan percakapan dalam sebuah pertemuan"
+            caption="Listening / Sharing / Learning"
+          />
+        </motion.div>
       </div>
     </section>
   );
