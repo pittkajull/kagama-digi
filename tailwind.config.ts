@@ -13,7 +13,7 @@ export default {
           supporting: '#A7F3D0',
         },
         ink: '#0F1720',
-        surface: { soft: '#F3FAF7', muted: '#E8F4F0' },
+        surface: { paper: '#F7F7F2', soft: '#F3FAF7', muted: '#E8F4F0' },
         border: '#D5E5E0',
       },
       fontFamily: {

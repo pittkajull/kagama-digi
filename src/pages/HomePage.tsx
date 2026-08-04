@@ -1,21 +1,5 @@
-import {
-  AboutSection,
-  MissionSection,
-  ParticipationSection,
-  ProgramsSection,
-  SignalSection,
-} from '@/sections/home/HomeSections';
-import { HeroSection } from '@/sections/home/HeroSection';
+import { KagamaBertemu } from '@/chapters/kagama-bertemu/KagamaBertemu';
 
 export default function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <SignalSection />
-      <AboutSection />
-      <MissionSection />
-      <ProgramsSection />
-      <ParticipationSection />
-    </>
-  );
+  return <KagamaBertemu />;
 }
