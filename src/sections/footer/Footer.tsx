@@ -57,7 +57,7 @@ export function Footer() {
           </div>
           <div>
             <p className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent">
-              Ikuti
+              Hubungi
             </p>
             <div className="mt-5 flex gap-3">
               <a
