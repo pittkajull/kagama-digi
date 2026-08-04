@@ -6,137 +6,133 @@ import { homeImages } from '@/pages/home/content';
 
 export function GatheringMoments() {
   const reducedMotion = useReducedMotion();
-  const reveal = reducedMotion ? undefined : { opacity: 0, y: 24 };
-  const visible = reducedMotion ? undefined : { opacity: 1, y: 0 };
 
   return (
     <>
       <section
         id="recognition"
-        className="bg-[#0a0f12] text-white"
+        className="bg-[#111a20] text-white"
         aria-labelledby="recognition-title"
       >
-        <div className="mx-auto max-w-[1440px] border-x border-white/10 px-4 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-          <header className="flex items-end justify-between gap-8 border-b border-white/15 pb-4 font-heading text-[10px] uppercase tracking-[0.2em] text-slate-400">
-            <span className="text-brand-accent">01 / Recognition</span>
-            <span>Real people / Real questions</span>
+        <div className="mx-auto max-w-[1440px] px-3 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
+          <header className="flex items-center justify-between border-b border-white/15 pb-3 font-heading text-[10px] uppercase tracking-[0.18em] text-white/45">
+            <span className="text-brand-accent">02 / Recognition</span>
+            <span>Find the room / Find the question</span>
           </header>
-
-          <div className="relative mt-6 overflow-hidden border border-white/15 bg-[#1a2a31]">
-            <EditorialPhoto
-              frameClassName="aspect-[16/8]"
-              imageClassName="grayscale-0 opacity-65"
-              src={homeImages.gathering}
-              alt="Orang-orang berdiskusi bersama di sekitar meja kerja"
-              caption=""
-              loading="eager"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,15,18,0.9),rgba(8,15,18,0.08)_70%)]" />
-            <div className="editorial-grid pointer-events-none absolute inset-0 opacity-45" />
-            <div className="absolute left-5 right-5 top-5 flex justify-between font-heading text-[10px] uppercase tracking-[0.18em] text-white/70 sm:left-8 sm:right-8 sm:top-8">
-              <span>Inside the room</span>
-              <span>Frame 01 / 03</span>
+          <div className="mt-3 grid gap-3 lg:grid-cols-[1.45fr_0.55fr]">
+            <div className="relative overflow-hidden border border-white/15 bg-[#21353e]">
+              <EditorialPhoto
+                frameClassName="aspect-[5/3]"
+                imageClassName="opacity-70 grayscale-0"
+                src={homeImages.gathering}
+                alt="Orang-orang berdiskusi bersama di sekitar meja kerja"
+                caption=""
+                loading="eager"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(17,26,32,0.85),transparent_65%)]" />
+              <div className="editorial-grid pointer-events-none absolute inset-0 opacity-30" />
+              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-5 sm:inset-x-8 sm:bottom-8">
+                <motion.h2
+                  id="recognition-title"
+                  className="max-w-2xl font-heading text-[clamp(2.3rem,5vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.065em]"
+                  initial={reducedMotion ? undefined : { opacity: 0, y: 20 }}
+                  whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.7, ease: 'easeOut' }}
+                >
+                  Di sini, seseorang selalu sedang membawa pertanyaan.
+                </motion.h2>
+                <span className="hidden font-heading text-[10px] uppercase tracking-[0.18em] text-white/60 sm:block">
+                  Frame 01 / 03
+                </span>
+              </div>
             </div>
-            <motion.h2
-              id="recognition-title"
-              className="absolute bottom-6 left-5 max-w-3xl font-heading text-[clamp(2rem,5vw,5.2rem)] font-medium leading-[0.98] tracking-[-0.055em] text-white sm:bottom-10 sm:left-8"
-              initial={reveal}
-              whileInView={visible}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            >
-              Di sini, seseorang selalu sedang membawa pertanyaan.
-            </motion.h2>
-          </div>
-
-          <div className="mt-6 grid border-y border-white/15 lg:grid-cols-[0.8fr_1.2fr]">
-            <p className="border-b border-white/15 py-7 font-body text-sm leading-7 text-slate-400 lg:border-b-0 lg:border-r lg:pr-10">
-              Sebuah tempat tidak dimulai dari alamat. Ia dimulai ketika orang merasa bisa datang.
-            </p>
-            <div className="grid gap-5 py-7 font-heading text-[10px] uppercase tracking-[0.16em] text-slate-500 sm:grid-cols-3 lg:pl-10">
-              <span>Kagama Digitama</span>
-              <span>Digital &amp; Inovasi</span>
-              <span>Yogyakarta / 2026</span>
+            <div className="editorial-grid flex min-h-[22rem] flex-col justify-between border border-white/15 bg-[#1a2a31] p-6 sm:p-8 lg:min-h-0">
+              <div className="flex justify-between font-heading text-[10px] uppercase tracking-[0.18em] text-brand-accent">
+                <span>Inside the room</span>
+                <span>01</span>
+              </div>
+              <p className="max-w-xs font-body text-sm leading-7 text-white/70">
+                Sebuah tempat tidak dimulai dari alamat. Ia dimulai ketika orang merasa bisa datang.
+              </p>
+              <div className="font-heading text-[10px] uppercase tracking-[0.16em] text-white/45">
+                Kagama Digitama / Yogyakarta
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="gathering" className="bg-[#16242a] text-white" aria-labelledby="gathering-title">
-        <div className="mx-auto max-w-[1440px] border-x border-white/10 px-4 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-          <header className="flex items-end justify-between gap-8 border-b border-white/15 pb-4 font-heading text-[10px] uppercase tracking-[0.2em] text-slate-400">
-            <span className="text-brand-accent">02 / Gathering</span>
+      <section
+        id="gathering"
+        className="bg-[#dce7e2] text-[#111a20]"
+        aria-labelledby="gathering-title"
+      >
+        <div className="mx-auto max-w-[1440px] px-3 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
+          <header className="flex items-center justify-between border-b border-[#111a20]/20 pb-3 font-heading text-[10px] uppercase tracking-[0.18em] text-[#111a20]/55">
+            <span className="text-brand-primary">03 / Gathering</span>
             <span>Many backgrounds / One room</span>
           </header>
-
-          <div className="grid gap-12 py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-            <div>
+          <div className="mt-3 grid gap-3 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="border border-[#111a20]/20 bg-[#c4d7d1] p-6 sm:p-9">
+              <p className="font-heading text-[10px] uppercase tracking-[0.18em] text-brand-primary">
+                The network
+              </p>
               <h2
                 id="gathering-title"
-                className="font-heading text-[clamp(4.5rem,9vw,9.5rem)] font-semibold leading-[0.82] tracking-[-0.08em]"
+                className="mt-20 font-heading text-[clamp(4rem,9vw,9.5rem)] font-semibold leading-[0.8] tracking-[-0.09em]"
               >
                 Orang
                 <br />
-                <span className="text-brand-accent">bertemu.</span>
+                <span className="text-brand-primary">bertemu.</span>
               </h2>
-              <p className="mt-10 max-w-xs font-body text-sm leading-7 text-slate-400">
+            </div>
+            <div className="border border-[#111a20]/20 bg-[#f1f5f1] p-6 sm:p-9 lg:p-12">
+              <p className="max-w-2xl font-heading text-[clamp(1.55rem,3.3vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.055em]">
                 Akademisi, praktisi, influencer, masyarakat, dan stakeholder mengerjakan pertanyaan
                 yang sama.
               </p>
-            </div>
-            <div className="self-end border-t border-white/25">
-              <p className="max-w-2xl py-8 font-heading text-[clamp(1.5rem,3.2vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.045em] text-white/90">
-                Konten membuka akses. Program memberi ruang. Kolaborasi membuatnya bergerak.
-              </p>
-              <div className="grid border-t border-white/15 sm:grid-cols-2">
-                <p className="border-b border-white/15 py-6 font-body text-sm leading-7 text-slate-400 sm:border-b-0 sm:border-r sm:pr-8">
-                  Pengetahuan digital yang relevan, kritis, dan dapat digunakan.
+              <div className="mt-16 grid border-t border-[#111a20]/20 sm:grid-cols-2">
+                <p className="border-b border-[#111a20]/20 py-6 font-body text-sm leading-7 text-[#111a20]/65 sm:border-b-0 sm:border-r sm:pr-8">
+                  Konten membuka akses terhadap pengetahuan digital yang relevan dan kritis.
                 </p>
-                <p className="py-6 font-body text-sm leading-7 text-slate-400 sm:pl-8">
-                  Ruang untuk belajar, mencoba, dan bertumbuh bersama.
+                <p className="py-6 font-body text-sm leading-7 text-[#111a20]/65 sm:pl-8">
+                  Program memberi ruang untuk belajar, mencoba, dan bertumbuh bersama.
                 </p>
               </div>
               <Link
-                className="mt-8 inline-flex min-h-11 items-center gap-2 font-heading text-sm font-semibold text-brand-accent transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent/60"
+                className="mt-8 inline-flex min-h-11 items-center gap-2 font-heading text-sm font-semibold text-brand-primary transition-colors hover:text-[#111a20] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent/60"
                 to="/komunitas"
               >
                 Temui komunitas <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
-
-          <div className="editorial-grid relative min-h-32 border border-white/15 p-5 sm:p-7">
-            <div className="flex h-full items-end justify-between gap-6 font-heading text-[10px] uppercase tracking-[0.18em] text-slate-500">
-              <span>Connection is the medium</span>
-              <span>02 / 07</span>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section className="bg-[#070a0c] text-white" aria-labelledby="reflection-title">
-        <div className="relative mx-auto flex min-h-[78svh] max-w-[1440px] items-center overflow-hidden border-x border-white/10 px-4 py-28 sm:px-8 lg:px-12 lg:py-36">
-          <div className="editorial-grid pointer-events-none absolute inset-0 opacity-25" />
-          <span className="pointer-events-none absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap font-heading text-[24vw] font-semibold leading-none tracking-[-0.1em] text-white/[0.035]">
-            MEANING
-          </span>
-          <div className="relative z-10 mx-auto max-w-5xl text-center">
-            <p className="font-heading text-[10px] uppercase tracking-[0.2em] text-brand-accent">
-              03 / Reflection
+      <section className="bg-[#111a20] text-white" aria-labelledby="reflection-title">
+        <div className="mx-auto max-w-[1440px] px-3 py-20 sm:px-6 sm:py-28 lg:px-10 lg:py-32">
+          <div className="editorial-grid relative overflow-hidden border border-white/15 bg-[#1a2b33] px-5 py-24 text-center sm:px-10 sm:py-32 lg:py-40">
+            <span className="pointer-events-none absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap font-heading text-[23vw] font-semibold leading-none tracking-[-0.1em] text-white/[0.055]">
+              MEANING
+            </span>
+            <p className="relative z-10 font-heading text-[10px] uppercase tracking-[0.2em] text-brand-accent">
+              04 / Reflection
             </p>
             <motion.blockquote
               id="reflection-title"
-              className="mt-12 font-heading text-[clamp(3.5rem,9vw,9rem)] font-medium leading-[0.84] tracking-[-0.08em]"
-              initial={reveal}
-              whileInView={visible}
+              className="relative z-10 mt-12 font-heading text-[clamp(3.5rem,8.5vw,8.8rem)] font-medium leading-[0.84] tracking-[-0.08em]"
+              initial={reducedMotion ? undefined : { opacity: 0, y: 22 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.55 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             >
               DIGITAL
               <br />
               <span className="text-brand-accent">HARUS BERARTI.</span>
             </motion.blockquote>
-            <p className="mx-auto mt-12 max-w-md font-body text-sm leading-7 text-slate-500">
+            <p className="relative z-10 mx-auto mt-12 max-w-md font-body text-sm leading-7 text-white/55">
               Bukan hanya cepat. Bukan hanya baru. Tetapi berguna, beretika, dan terasa di luar
               ruang diskusi.
             </p>

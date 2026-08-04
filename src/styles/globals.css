@@ -15,22 +15,6 @@
       25% 100%,
       100% 6rem;
   }
-
-  .editorial-ambient {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .editorial-ambient::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(circle at 78% 18%, rgba(110, 231, 183, 0.14), transparent 28%),
-      radial-gradient(circle at 12% 80%, rgba(13, 122, 110, 0.2), transparent 30%);
-    content: '';
-    pointer-events: none;
-  }
 }
 
 :root {
