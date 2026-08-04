@@ -22,9 +22,9 @@ export function Navbar() {
       animate={reducedMotion ? undefined : { opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
-      <div className="mx-auto flex h-20 max-w-wide items-center justify-between px-5 sm:px-8 lg:px-16">
+      <div className="mx-auto flex h-14 max-w-wide items-center justify-between px-5 sm:px-8 lg:px-16">
         <Logo />
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
           {links.map((link) => (
             <NavLink
               key={link.to}
