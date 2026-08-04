@@ -22,7 +22,7 @@ export function Button({
     dark: 'bg-ink text-white hover:bg-brand-primary',
   };
 
-  const classes = `inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 font-heading text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent/60 disabled:cursor-not-allowed disabled:opacity-50 ${styles[variant]} ${className}`;
+  const classes = `inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 font-heading text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent/60 disabled:cursor-not-allowed disabled:opacity-50 ${styles[variant]} ${className}`;
 
   if (as === 'link' && to) {
     return (
