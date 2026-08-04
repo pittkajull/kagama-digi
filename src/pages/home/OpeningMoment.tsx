@@ -60,15 +60,21 @@ export function OpeningMoment() {
           </div>
         </div>
         <motion.div
-          className="relative z-10 col-span-4 mt-16 lg:absolute lg:right-[8.333%] lg:top-[20%] lg:mt-0 lg:w-[25%]"
+          className="relative z-10 col-span-4 mt-16 lg:absolute lg:right-[8.333%] lg:top-[18%] lg:mt-0 lg:w-[25%]"
           initial={reveal}
           animate={visible}
           transition={{ delay: 0.34, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
+          <div
+            className="absolute -bottom-5 -left-5 h-full w-full bg-brand-accent/60"
+            aria-hidden="true"
+          />
           <EditorialPhoto
+            className="relative"
             src={homeImages.listening}
             alt="Sekelompok orang mendengarkan percakapan dalam sebuah pertemuan"
             caption="Listening / Sharing / Learning"
+            frameClassName="aspect-[3/4]"
           />
         </motion.div>
       </div>

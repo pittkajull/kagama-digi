@@ -13,15 +13,21 @@ export function GatheringMoments() {
     <>
       <section id="recognition" className="bg-ink text-white" aria-labelledby="recognition-title">
         <div className="mx-auto grid max-w-wide grid-cols-4 gap-x-4 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12 lg:gap-x-6 lg:px-16 lg:py-40">
-          <div className="col-span-4 lg:col-span-3 lg:col-start-1 lg:pt-1">
-            <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-accent">
+          <div className="relative col-span-4 overflow-hidden bg-brand-primary p-7 sm:p-10 lg:col-span-3 lg:col-start-1 lg:min-h-[34rem] lg:p-8">
+            <span
+              className="pointer-events-none absolute -right-4 -top-8 font-display text-[15rem] leading-none text-white/10"
+              aria-hidden="true"
+            >
+              01
+            </span>
+            <p className="relative font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-accent">
               01 / Recognition
             </p>
-            <p className="mt-14 max-w-[15rem] border-l border-brand-accent/40 pl-5 font-body text-sm leading-7 text-slate-400 lg:mt-20">
+            <p className="relative mt-20 max-w-[15rem] font-body text-sm leading-7 text-white/80">
               Sebuah tempat tidak dimulai dari alamat. Ia dimulai ketika orang merasa bisa datang.
             </p>
-            <div className="mt-16 hidden items-center gap-3 font-heading text-[10px] uppercase tracking-[0.18em] text-slate-500 lg:flex">
-              <span className="h-px w-8 bg-white/25" aria-hidden="true" />
+            <div className="absolute bottom-8 left-8 flex items-center gap-3 font-heading text-[10px] uppercase tracking-[0.18em] text-white/60">
+              <span className="h-px w-8 bg-white/40" aria-hidden="true" />
               Yogyakarta / 01
             </div>
           </div>
@@ -30,6 +36,7 @@ export function GatheringMoments() {
               src={homeImages.gathering}
               alt="Orang-orang berdiskusi bersama di sekitar meja kerja"
               caption="Kagama Digitama / Digital & Inovasi / Yogyakarta"
+              frameClassName="aspect-[5/4]"
               loading="eager"
             />
             <motion.h2

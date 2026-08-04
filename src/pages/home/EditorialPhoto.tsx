@@ -3,6 +3,7 @@ type EditorialPhotoProps = {
   alt: string;
   caption: string;
   className?: string;
+  frameClassName?: string;
   loading?: 'eager' | 'lazy';
 };
 
@@ -11,11 +12,12 @@ export function EditorialPhoto({
   alt,
   caption,
   className = '',
+  frameClassName = '',
   loading = 'lazy',
 }: EditorialPhotoProps) {
   return (
     <figure className={className}>
-      <div className="overflow-hidden bg-slate-200">
+      <div className={`overflow-hidden bg-slate-200 ${frameClassName}`}>
         <img
           className="h-full w-full object-cover grayscale-[12%] transition duration-700 ease-out hover:scale-[1.03]"
           src={src}
