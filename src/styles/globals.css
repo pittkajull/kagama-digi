@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .editorial-photo {
+    clip-path: polygon(0 3%, 92% 0, 100% 96%, 8% 100%);
+  }
+}
+
 :root {
   color: #0f1720;
   background: #ffffff;
