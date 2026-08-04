@@ -1,82 +1,83 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { EditorialPhoto } from '@/pages/home/EditorialPhoto';
 import { homeImages } from '@/pages/home/content';
 
 export function OpeningMoment() {
   const reducedMotion = useReducedMotion();
-  const reveal = reducedMotion ? undefined : { opacity: 0, y: 28 };
+  const reveal = reducedMotion ? undefined : { opacity: 0, y: 24 };
   const visible = reducedMotion ? undefined : { opacity: 1, y: 0 };
 
   return (
-    <section
-      className="relative flex min-h-[calc(100svh-3.5rem)] items-end border-b border-ink/10"
-      aria-labelledby="opening-title"
-    >
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 border-t border-ink/10" />
-      <div className="mx-auto grid w-full max-w-wide grid-cols-4 gap-x-4 px-5 pb-10 pt-20 sm:px-8 sm:pb-14 lg:grid-cols-12 lg:gap-x-6 lg:px-16 lg:pb-12">
-        <div className="col-span-4 lg:col-span-8 lg:col-start-2">
-          <motion.p
-            className="mb-8 flex items-center gap-3 font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-primary"
-            initial={reveal}
-            animate={visible}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-          >
-            <span className="h-px w-8 bg-brand-primary" aria-hidden="true" />
-            Kagama Digitama / Yogyakarta
-          </motion.p>
-          <motion.h1
-            id="opening-title"
-            className="max-w-5xl font-display text-[clamp(4.9rem,12vw,11rem)] leading-[0.82] tracking-[0.015em]"
-            initial={reveal}
-            animate={visible}
-            transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          >
-            KAGAMA
-            <br />
-            BERTEMU.
-            <br />
-            <span className="text-brand-primary">DIGITAL BERGERAK.</span>
-          </motion.h1>
-          <div className="mt-12 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between lg:ml-[16.667%]">
-            <motion.p
-              className="max-w-md font-body text-base leading-8 text-slate-600"
+    <section className="bg-[#0a0f12] text-white" aria-labelledby="opening-title">
+      <div className="mx-auto min-h-[calc(100svh-3.5rem)] max-w-[1440px] border-x border-white/10 px-4 py-5 sm:px-8 lg:px-12 lg:py-7">
+        <header className="flex items-center justify-between border-b border-white/15 pb-4 font-heading text-[10px] uppercase tracking-[0.2em] text-slate-400">
+          <span className="text-brand-accent">Kagama Digitama</span>
+          <span>Digital &amp; Inovasi / Yogyakarta</span>
+        </header>
+
+        <div className="relative mt-5 min-h-[calc(100svh-12rem)] overflow-hidden border border-white/15 bg-[#17252b]">
+          <EditorialPhoto
+            className="absolute inset-0"
+            frameClassName="h-full"
+            imageClassName="opacity-55 grayscale-0"
+            src={homeImages.gathering}
+            alt="Orang-orang berkumpul dan berdiskusi dalam sebuah ruang kerja"
+            caption=""
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,15,18,0.9)_0%,rgba(8,15,18,0.5)_48%,rgba(8,15,18,0.2)_100%)]" />
+          <div className="editorial-grid pointer-events-none absolute inset-0 opacity-50" />
+          <div className="relative z-10 flex min-h-[calc(100svh-12rem)] flex-col justify-between p-6 sm:p-10 lg:p-14">
+            <div className="flex items-start justify-between gap-8 font-heading text-[10px] uppercase tracking-[0.18em] text-white/65">
+              <span>01 / Opening scene</span>
+              <span className="text-right">A living digital community</span>
+            </div>
+
+            <motion.div
               initial={reveal}
               animate={visible}
-              transition={{ delay: 0.26, duration: 0.65, ease: 'easeOut' }}
+              transition={{ duration: 0.9, ease: 'easeOut' }}
             >
-              Ruang tempat alumni, praktisi, akademisi, dan komunitas membangun masa depan digital
-              bersama.
-            </motion.p>
-            <motion.a
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 font-heading text-xs font-semibold uppercase tracking-[0.12em] text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent/60"
-              href="#recognition"
-              initial={reveal}
-              animate={visible}
-              transition={{ delay: 0.38, duration: 0.65, ease: 'easeOut' }}
-            >
-              Masuk ke ruang ini <ArrowDown size={15} aria-hidden="true" />
-            </motion.a>
+              <motion.h1
+                id="opening-title"
+                className="max-w-5xl font-heading text-[clamp(3.8rem,9.4vw,9.5rem)] font-semibold leading-[0.86] tracking-[-0.075em]"
+                initial={reveal}
+                animate={visible}
+                transition={{ delay: 0.1, duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              >
+                KAGAMA <span className="text-brand-accent">BERTEMU.</span>
+                <br />
+                <span className="text-white/55">DIGITAL BERGERAK.</span>
+              </motion.h1>
+              <p className="mt-7 max-w-sm font-body text-sm leading-7 text-white/75 sm:text-base">
+                Ruang tempat orang datang membawa pertanyaan, lalu pulang membawa kemungkinan.
+              </p>
+            </motion.div>
+
+            <div className="grid gap-5 border-t border-white/25 pt-4 font-heading text-[10px] uppercase tracking-[0.16em] text-white/60 sm:grid-cols-3 sm:items-end">
+              <span>Alumni / Praktisi / Akademisi</span>
+              <span>Yogyakarta / Indonesia</span>
+              <Link
+                className="inline-flex min-h-11 items-center gap-2 text-white transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent/60 sm:justify-self-end"
+                to="#recognition"
+              >
+                Enter the room <ArrowDown size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
-        <motion.div
-          className="relative z-10 col-span-4 mt-16 lg:absolute lg:right-[8.333%] lg:top-[18%] lg:mt-0 lg:w-[25%]"
-          initial={reveal}
-          animate={visible}
-          transition={{ delay: 0.34, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div
-            className="absolute -bottom-5 -left-5 h-full w-full bg-brand-accent/60"
-            aria-hidden="true"
-          />
-          <EditorialPhoto
-            className="relative"
-            src={homeImages.listening}
-            alt="Sekelompok orang mendengarkan percakapan dalam sebuah pertemuan"
-            caption="Listening / Sharing / Learning"
-            frameClassName="aspect-[3/4]"
-          />
-        </motion.div>
+
+        <div className="flex items-center justify-between pt-4 font-heading text-[10px] uppercase tracking-[0.18em] text-slate-500">
+          <span>Scroll to explore</span>
+          <Link
+            className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent/60"
+            to="/komunitas"
+          >
+            Meet the community <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );
