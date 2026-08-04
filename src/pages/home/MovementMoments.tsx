@@ -1,9 +1,12 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EditorialPhoto } from '@/pages/home/EditorialPhoto';
 import { homeImages, homePrograms } from '@/pages/home/content';
 
 export function MovementMoments() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <>
       <section className="bg-[#0c151a] text-white" aria-labelledby="movement-title">
@@ -36,9 +39,11 @@ export function MovementMoments() {
             </div>
             <ul>
               {homePrograms.map(([number, title, type]) => (
-                <li
+                <motion.li
                   key={number}
                   className="group grid grid-cols-[3rem_1fr] gap-5 border-b border-white/15 px-5 py-7 last:border-b-0 sm:grid-cols-[4rem_1fr_12rem_2rem] sm:items-center sm:px-7"
+                  whileHover={reducedMotion ? undefined : { x: 8 }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
                 >
                   <span className="font-heading text-xs text-brand-accent">{number}</span>
                   <span className="font-heading text-lg font-medium leading-tight tracking-[-0.025em] text-white/90 transition-transform duration-500 group-hover:translate-x-2 sm:text-2xl">
@@ -52,7 +57,7 @@ export function MovementMoments() {
                     size={18}
                     aria-hidden="true"
                   />
-                </li>
+                </motion.li>
               ))}
             </ul>
           </div>

@@ -28,9 +28,11 @@ export function EditorialPhoto({
           decoding="async"
         />
       </div>
-      <figcaption className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-heading text-[10px] uppercase tracking-[0.16em] text-slate-500">
-        {caption}
-      </figcaption>
+      {caption && (
+        <figcaption className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-heading text-[10px] uppercase tracking-[0.16em] text-slate-500">
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }
